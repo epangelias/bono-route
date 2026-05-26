@@ -32,7 +32,7 @@ export async function routeRoutes(app: HonoLike, options: { root: string }) {
     const routePath = pathToRoute(filePath, options.root);
 
     try {
-      const exports = await import(filePath);
+      const exports = await import(`file://${filePath}`);
 
       if (typeof exports.default === 'function') {
         app.all(routePath, (c: unknown) => exports.handler(c));
