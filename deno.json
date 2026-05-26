@@ -1,0 +1,18 @@
+{
+  "name": "@bono/route",
+  "version": "1.0.0-alpha.1",
+  "exports": {
+    ".": "./mod.ts",
+    "./route": "./routes.ts",
+    "./errors": "./errors.ts",
+    "./static": "./static.ts"
+  },
+  "license": "MIT",
+  "imports": {
+    "@hono/hono": "jsr:@hono/hono@^4.12.23",
+    "@std/fmt": "jsr:@std/fmt@^1.0.10",
+    "@std/fs": "jsr:@std/fs@^1.0.24",
+    "@std/http": "jsr:@std/http@^1.1.1",
+    "@std/path": "jsr:@std/path@^1.1.5"
+  }
+}
