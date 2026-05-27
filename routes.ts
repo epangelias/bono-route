@@ -43,7 +43,7 @@ export async function routeRoutes(
       const exports = await options.resolver(`file://${filePath}`);
 
       if (typeof exports.default === "function") {
-        app.all(routePath, (c: unknown) => exports.handler(c));
+        app.all(routePath, (c: unknown) => exports.default(c));
       }
     } catch (e) {
       throw new Error("Error loading route at " + filePath, { cause: e });
