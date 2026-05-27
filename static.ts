@@ -1,5 +1,5 @@
-import { serveDir, ServeDirOptions } from '@std/http/file-server';
-import type { MiddlewareHandler } from './types.ts';
+import { serveDir, ServeDirOptions } from "@std/http/file-server";
+import type { MiddlewareHandler } from "./types.ts";
 
 type RouteStaticOptions = ServeDirOptions & { dev?: boolean; root: string };
 
@@ -15,7 +15,9 @@ type RouteStaticOptions = ServeDirOptions & { dev?: boolean; root: string };
  */
 export function routeStatic(options: RouteStaticOptions): MiddlewareHandler {
   return async (c, next) => {
-    const cacheHeader = options.dev ? 'Cache-Control: no-cache' : 'Cache-Control: max-age=3600';
+    const cacheHeader = options.dev
+      ? "Cache-Control: no-cache"
+      : "Cache-Control: max-age=3600";
 
     const res = await serveDir(c.req.raw, {
       showIndex: true,

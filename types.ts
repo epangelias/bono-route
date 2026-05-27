@@ -1,4 +1,7 @@
-export type MiddlewareHandler = (c: { req: { raw: Request } }, next: () => Promise<void>) => Promise<Response | void>;
+export type MiddlewareHandler = (
+  c: { req: { raw: Request } },
+  next: () => Promise<void>,
+) => Promise<Response | void>;
 
 export type HonoContext = {
   req: { url: string; header: (name: string) => string | undefined };
