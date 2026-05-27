@@ -1,6 +1,6 @@
 {
   "name": "@bono/route",
-  "version": "1.0.0-alpha.3",
+  "version": "1.0.0-alpha.4",
   "exports": {
     ".": "./mod.ts",
     "./route": "./routes.ts",
