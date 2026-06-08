@@ -1,5 +1,5 @@
-import { walk } from "@std/fs/walk";
-import { resolve } from "@std/path";
+import { readdir } from "node:fs/promises";
+import { join, resolve } from "@std/path";
 import { pathToRoute } from "./utils.ts";
 import type { HonoLike } from "./types.ts";
 
@@ -26,17 +26,19 @@ export async function routeRoutes(
   app: HonoLike,
   options: { root: string; resolver: (path: string) => Promise<any> },
 ) {
-  let entries = await Array.fromAsync(
-    walk(options.root, { exts: ["ts", "js", "jsx", "tsx"] }),
-  );
+  const exts = ["ts", "js", "jsx", "tsx"];
+
+  let entries = (await readdir(options.root, { recursive: true, withFileTypes: true }))
+    .filter((entry) =>
+      entry.isFile() && exts.some((ext) => entry.name.endsWith(`.${ext}`))
+    )
+    .map((entry) => join(entry.parentPath, entry.name));
 
   // Ensures [slug] paths at end, preventing conflicts
-  entries = entries.sort((a, b) => b.path.localeCompare(a.path));
+  entries = entries.sort((a, b) => b.localeCompare(a));
 
-  for (const entry of entries) {
-    if (!entry.isFile) continue;
-
-    const filePath = resolve(entry.path);
+  for (const entryPath of entries) {
+    const filePath = resolve(entryPath);
     const routePath = pathToRoute(filePath, options.root);
 
     try {
